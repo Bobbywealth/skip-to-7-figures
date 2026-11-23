@@ -89,7 +89,7 @@ function trackEvent(name,data){
   }catch(e){}
 }
 const questions=[
-['capital','How much capital are you prepared to allocate?',['$5,000–$9,999','$10,000–$24,999','$25,000–$49,999','$50,000–$99,999','$100,000–$250,000','$250,000+']],
+['capital','How much are you ready to invest for a “Done for you” business built by “Millionaire Keenan Williams”?',['$5,000–$9,999 (Business built)','$10,000–$24,999 (Done for you business service)','$25,000–$49,999 (Done for you biz with personal guidance)','$50,000–$99,999 (Done for you service + will stay assisting until you make your money back)','$100,000–$250,000 (Business handpicked and promoted by Keenan Williams)','$250,000+ (50/50 business partnership on an existing business or a new business)']],
 ['timeline','When are you looking to get started?',['Immediately','Within 30 days','Within 1–3 months','Just researching']],
 ['experience','What is your current experience?',['Complete beginner','Already operating a business','Experienced entrepreneur / investor']],
 ['interest','What are you most interested in?',['Launching an e-commerce brand','Scaling an existing brand','Done-for-you business services','Exploring a business partnership']],
