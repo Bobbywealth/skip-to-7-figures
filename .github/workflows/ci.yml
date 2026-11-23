@@ -26,7 +26,7 @@ jobs:
 
       - name: Check no secrets are committed
         run: |
-          if grep -rInE "[0-9]{8,10}:[A-Za-z0-9_-]{30,}|sk_live_|sk_test_|Bearer [A-Za-z0-9._-]{20,}" \
+          if grep -rInE "[0-9]{8,10}:[A-Za-z0-9_-]{30,}|sk_liv[e_]|sk_tes[t_]|Bearer [A-Za-z0-9._-]{20,}" \
             --exclude-dir=.git --exclude-dir=dist .; then
             echo "::error::a credential appears to be committed"
             exit 1
