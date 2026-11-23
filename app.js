@@ -351,9 +351,21 @@ updateMobileApply();
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn=navigator.connection||{};
   if(reduce||conn.saveData||/2g/.test(String(conn.effectiveType||''))) return;
+  let loaded=false;
   const load=()=>{
-    if(!v.querySelector('source[data-src]')) return;
-    v.querySelectorAll('source[data-src]').forEach(s=>{s.src=s.dataset.src;s.removeAttribute('data-src');});
+    if(loaded) return;
+    const list=Array.from(v.querySelectorAll('source[data-src]'));
+    if(!list.length) return;
+    /* pick the file for THIS viewport here, in script. The media attribute on
+       a source inside a video is not reliably evaluated against the viewport
+       (this video declares width=1280), so a phone was still downloading the
+       5.9 MB desktop file instead of the 2.8 MB one. */
+    const fallback=list.find(s=>!s.getAttribute('media'))||null;
+    const matched=list.find(s=>{const m=s.getAttribute('media');return !!m&&matchMedia(m).matches;})||null;
+    const chosen=matched||fallback||list[0];
+    list.forEach(s=>{ if(s!==chosen) s.removeAttribute('data-src'); });
+    chosen.src=chosen.dataset.src; chosen.removeAttribute('data-src');
+    loaded=true;
     v.load();
     const p=v.play();
     if(p&&p.catch) p.catch(()=>{});
