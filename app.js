@@ -10,6 +10,11 @@ const API='https://admin.skipto7figures.com';
 const TS_SITEKEY='0x4AAAAAAF-4Gnj0g3OX0_Xe';
 let tsWidget=null, tsToken='', tsReady=false, tsFailed=false;
 function sf7TurnstileReady(){ tsReady=true; mountTurnstile(); }
+/* the Turnstile script is async and can execute BEFORE this deferred file, so its
+   onload callback fires with sf7TurnstileReady still undefined and the widget
+   never renders - the applicant then waits on a check that can never finish.
+   If it is already loaded, run the ready callback ourselves. */
+if(window.turnstile) sf7TurnstileReady();
 function mountTurnstile(){
   if(tsWidget!==null||!window.turnstile) return;
   const host=document.getElementById('cf-turnstile');
@@ -19,7 +24,7 @@ function mountTurnstile(){
       sitekey:TS_SITEKEY,
       size:'flexible',
       callback:(t)=>{ tsToken=t; tsFailed=false; },
-      'expired-callback':()=>{ tsToken=''; },
+      'expired-callback':()=>{ tsToken=''; try{ if(tsWidget!==null) window.turnstile.reset(tsWidget); }catch(e){} },
       'error-callback':()=>{ tsToken=''; tsFailed=true; }
     });
   }catch(e){ tsToken=''; }
@@ -126,7 +131,7 @@ function render(focus=false){
     /* contact step, part 2 of 2: phone, then the application is sent */
     fields.innerHTML='<fieldset><legend tabindex="-1">One last detail</legend><label class="field"><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label></fieldset><div id="cf-turnstile" style="margin-top:18px;min-height:0"></div>';
     form.elements.phone.value=answers.phone||'';
-    if(tsReady) mountTurnstile();
+    if(window.turnstile) mountTurnstile();
   }else{
     /* leaving the contact step destroys the host div - take the widget with it */
     destroyTurnstile();
@@ -138,7 +143,11 @@ function render(focus=false){
     if(matchMedia('(max-width:720px)').matches) form.scrollIntoView({block:'start'});
   }
 }
-function remember(){Object.assign(answers,Object.fromEntries(new FormData(form)))}
+function remember(){
+  const fd=new FormData(form);
+  fd.delete('company'); /* the honeypot is not an answer: it must never count as one */
+  Object.assign(answers,Object.fromEntries(fd));
+}
 let sending=false;
 form.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -479,13 +488,13 @@ updateCount();
     let draft=null;
     try{ draft=JSON.parse(localStorage.getItem('sf7_draft')||'null'); }catch(e){}
     if(draft&&draft.at&&Date.now()-draft.at>30*24*3600*1000){ try{ localStorage.removeItem('sf7_draft'); }catch(e){} draft=null; }
-    if(draft&&draft.answers&&Object.keys(draft.answers).length){
+    if(draft&&draft.answers&&Object.keys(draft.answers).filter(k=>k!=='company').length){
       bar.hidden=false;
       document.getElementById('resumeYes').addEventListener('click',()=>{
         try{ Object.assign(answers,draft.answers); }catch(e){}
         bar.hidden=true;
         try{
-          if(typeof draft.index==='number'){ index=Math.min(draft.index,questions.length+1); }
+          if(typeof draft.index==='number'){ index=Math.max(0,Math.min(draft.index,questions.length+1)); }
           render(true);
         }catch(e){}
       });
@@ -496,7 +505,9 @@ updateCount();
     }
     setInterval(()=>{
       try{
-        if(typeof answers!=='undefined'&&Object.keys(answers).length) localStorage.setItem('sf7_draft',JSON.stringify({answers:answers,index:(typeof index!=='undefined'?index:0),at:Date.now()}));
+        const real=typeof answers!=='undefined'?Object.keys(answers).filter(k=>k!=='company'):[];
+        if(real.length) localStorage.setItem('sf7_draft',JSON.stringify({answers:answers,index:(typeof index!=='undefined'?index:0),at:Date.now()}));
+        else { try{ localStorage.removeItem('sf7_draft'); }catch(e){} }
       }catch(e){}
     },1500);
   }
