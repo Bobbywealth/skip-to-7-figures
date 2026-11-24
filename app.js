@@ -94,7 +94,7 @@ function trackEvent(name,data){
   }catch(e){}
 }
 const questions=[
-['capital','How much are you ready to invest for a “Done for you” business built by “Millionaire Keenan Williams”?',['$5,000–$9,999 (Business built)','$10,000–$24,999 (Done for you business service)','$25,000–$49,999 (Done for you biz with personal guidance)','$50,000–$99,999 (Done for you service + will stay assisting until you make your money back)','$100,000–$250,000 (Business handpicked and promoted by Keenan Williams)','$250,000+ (50/50 business partnership on an existing business or a new business)']],
+['capital','How much are you ready to invest for a “Done for you” business built by “Millionaire Keenan Williams”?',['I have little to no money to invest','$5,000–$9,999 (Business built)','$10,000–$24,999 (Done for you business service)','$25,000–$49,999 (Done for you biz with personal guidance)','$50,000–$99,999 (Done for you service + will stay assisting until you make your money back)','$100,000–$250,000 (Business handpicked and promoted by Keenan Williams)','$250,000+ (50/50 business partnership on an existing business or a new business)']],
 ['timeline','When are you looking to get started?',['Immediately','Within 30 days','Within 1–3 months','Just researching']],
 ['experience','What is your current experience?',['Complete beginner','Already operating a business','Experienced entrepreneur / investor']],
 ['interest','What are you most interested in?',['Launching an e-commerce brand','Scaling an existing brand','Done-for-you business services','Exploring a business partnership']],
@@ -242,8 +242,16 @@ form.addEventListener('submit',async event=>{
        server-side event so Meta counts one conversion, not two. */
     if(window.sf7Pixel&&typeof window.sf7Pixel.track==='function'){ try{ window.sf7Pixel.track('Lead',{},{eventID:leadEventId}); }catch(e){} }
     else if(typeof fbq==='function'){ try{ fbq('track','Lead',{},{eventID:leadEventId}); }catch(e){} }
+    /* money is tight: send them straight to the $100 a month program instead
+       of booking a call for a build they cannot fund right now */
+    const isProgram=payload.capital==='I have little to no money to invest';
+    if(isProgram){
+      const cb=document.querySelector('#calbook'); if(cb) cb.hidden=true;
+      const pb=document.querySelector('#programbook'); if(pb) pb.hidden=false;
+      const hint=document.querySelector('#doneCallHint'); if(hint) hint.textContent='Your next step is below.';
+    }
     const cal=document.querySelector('#calwrap');
-    if(cal&&!cal.dataset.built){cal.dataset.built='1';
+    if(!isProgram&&cal&&!cal.dataset.built){cal.dataset.built='1';
       const summary='Application details:\nCapital: '+(payload.capital||'-')+'\nTimeline: '+(payload.timeline||'-')+'\nExperience: '+(payload.experience||'-')+'\nInterest: '+(payload.interest||'-')+'\nDecision maker: '+(payload.decision||'-')+'\nPhone: '+(payload.phone||'-');
       const cu='https://calendly.com/keenanjordan31/30min?hide_gdpr_banner=1&name='+encodeURIComponent(payload.name||'')+'&email='+encodeURIComponent(payload.email||'')+'&a1='+encodeURIComponent(summary);
       cal.innerHTML='<div class="calendly-inline-widget" data-url="'+cu+'" style="width:100%;min-width:0;height:700px;"></div>';

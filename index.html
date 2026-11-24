@@ -654,14 +654,20 @@ fieldset{min-width:0}
       <div id="done" class="done" hidden>
         <h3 tabindex="-1">Application received</h3>
         <p>Thanks for reaching out — we’ll be in touch shortly.</p>
-        <p>Questions in the meantime? Bring them to your call.</p>
+        <p id="doneCallHint">Questions in the meantime? Bring them to your call.</p>
         <p class="refnum" id="refnum" hidden></p>
         <p class="refnum" id="deletelink" hidden><a href="/delete.html" style="color:inherit;text-decoration:underline">Delete this application anytime</a></p>
-        <div class="calbook">
+        <div class="calbook" id="calbook">
           <h4>Next step: book your call</h4>
           <p>Pick a time that works for you. Calls are free, run 15 minutes, every day between 9:30 AM and 5:30 PM Eastern.</p>
           <div id="calwrap"></div>
           <p style="margin-top:12px"><a href="https://calendly.com/keenanjordan31/30min" target="_blank" rel="noopener">Open the booking page instead &#8599;</a></p>
+        </div>
+        <div class="calbook" id="programbook" hidden>
+          <h4>Next step: the $100 a month program</h4>
+          <p>You told us money is tight right now, so we are pointing you to the program instead of booking a call. It is $100 a month, and it is the lower-budget way to work with Keenan.</p>
+          <p style="margin-top:14px"><a class="btn" href="https://www.skool.com/income-elevators-3979/about" target="_blank" rel="noopener">Join the community &#8599;</a></p>
+          <p style="margin-top:12px"><a href="https://www.skool.com/income-elevators-3979/about" target="_blank" rel="noopener">Open the community page instead &#8599;</a></p>
         </div>
         <button id="reset" class="btn btn--ghost" type="button">Try again</button>
       </div>
@@ -857,7 +863,7 @@ fieldset{min-width:0}
       </details>
       <details>
         <summary>What does it cost?</summary>
-        <div class="faq__a" data-content="cost_answer">Applying is free and commits you to nothing. If it looks like a fit, we will walk you through what your brand needs and what the investment looks like before anything is agreed.</div>
+        <div class="faq__a" data-content="cost_answer">Applying is free and commits you to nothing. If it looks like a fit, we will walk you through what your brand needs and what the investment looks like before anything is agreed. If $5,000 is not where you are right now, there is a $100 a month program instead &#8212; pick that on the form and we will point you there rather than booking you a call.</div>
       </details>
       <details>
         <summary>Am I committing to anything by applying?</summary>
