@@ -34,6 +34,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /*-poster.jpg
   Cache-Control: public, max-age=31536000, immutable
+/*-poster.webp
+  Cache-Control: public, max-age=31536000, immutable
 /testimonial-*.webp
   Cache-Control: public, max-age=31536000, immutable
 /hero-poster.jpg

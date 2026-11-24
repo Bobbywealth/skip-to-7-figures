@@ -23,8 +23,8 @@ const STATIC_FILES = [
   'hero.mp4', 'hero-poster.jpg',
 ];
 for (let i = 1; i <= 7; i++) STATIC_FILES.push(`testimonial-${i}.png`, `testimonial-${i}.webp`);
-for (let i = 1; i <= 8; i++) STATIC_FILES.push(`testimonial-video-${i}.mp4`, `testimonial-video-${i}-poster.jpg`);
-STATIC_FILES.push('hero-main.mp4', 'hero-main-mobile.mp4', 'hero-main-poster.webp', 'student-million.mp4', 'student-million-poster.jpg', 'keenan-portrait.jpg', 'keenan-portrait.webp', 'keenan-rolls.jpg', 'keenan-rolls.webp', 'keenan-students.jpg', 'keenan-students.webp');
+for (let i = 1; i <= 8; i++) STATIC_FILES.push(`testimonial-video-${i}.mp4`, `testimonial-video-${i}-poster.jpg`, `testimonial-video-${i}-poster.webp`);
+STATIC_FILES.push('hero-main.mp4', 'hero-main-mobile.mp4', 'hero-main-poster.webp', 'student-million.mp4', 'student-million-poster.jpg', 'student-million-poster.webp', 'keenan-portrait.jpg', 'keenan-portrait.webp', 'keenan-rolls.jpg', 'keenan-rolls.webp', 'keenan-students.jpg', 'keenan-students.webp');
 
 const problems = [];
 
